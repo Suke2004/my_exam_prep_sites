@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Instruments IT SDE — OA Prep: Answers &amp; Solutions</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1117;color:#c9d1d9;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:80px}
+a{color:#58a6ff}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,#a30000 0%,#cc0000 55%,#7a0000 100%);padding:46px 0 38px;margin-bottom:0}
+header h1{font-size:30px;font-weight:700;color:#fff;letter-spacing:-.4px}
+header .sub{color:#ffd9d9;margin-top:8px;font-size:15px}
+header .meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+header .meta span{background:rgba(0,0,0,.28);color:#fff;padding:5px 13px;border-radius:20px;font-size:12.5px;font-weight:600}
+.alert{background:#2d1618;border:1px solid #6e2529;border-left:4px solid #f85149;border-radius:8px;padding:18px 20px;margin:26px 0}
+.alert h2{font-size:16px;color:#ff9a9a;margin-bottom:8px}
+.alert p{font-size:14px;color:#d8b8b8}
+table.corr{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+table.corr th{text-align:left;padding:8px 10px;background:#21262d;color:#8b949e;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px}
+table.corr td{padding:8px 10px;border-top:1px solid #30363d}
+td.ok,.ok{color:#56d364} td.bad,.bad{color:#f85149}
+nav{position:sticky;top:0;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid #30363d;padding:12px 0;z-index:50;margin-bottom:26px}
+nav .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button.f{background:#21262d;border:1px solid #30363d;color:#c9d1d9;padding:7px 15px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit}
+button.f:hover{background:#30363d;border-color:#8b949e}
+button.f.on{background:#cc0000;border-color:#cc0000;color:#fff}
+button.f.fix{border-color:#6e2529;color:#ff9a9a}
+button.f.fix.on{background:#f85149;border-color:#f85149;color:#fff}
+.spacer{flex:1}
+h2.sec{font-size:21px;color:#f0f6fc;margin:38px 0 6px;padding-bottom:10px;border-bottom:2px solid #30363d}
+h2.sec span{font-size:13px;color:#8b949e;font-weight:400;margin-left:8px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:20px 22px;margin:16px 0}
+.card.has-fix{border-left:4px solid #f85149}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;color:#fff}
+.secA{background:#1f6feb} .secB{background:#8957e5} .secC{background:#238636}
+.topic{font-size:12px;color:#8b949e;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.qtext{font-size:15.5px;color:#e6edf3;margin-bottom:14px;font-weight:500}
+ul.opts{list-style:none;display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:center;gap:11px;padding:9px 13px;background:#0d1117;border:1px solid #30363d;border-radius:7px;font-size:14px}
+.ltr{width:22px;height:22px;flex:none;border-radius:5px;background:#21262d;color:#8b949e;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;text-transform:uppercase}
+.otx{flex:1}
+.sol.show ~ ul .opt{}
+.mk{font-size:11.5px;font-weight:700;opacity:0;transition:opacity .15s}
+.card.revealed .mk{opacity:1}
+.card.revealed .opt.correct{border-color:#2ea043;background:#0f2d18}
+.card.revealed .opt.correct .ltr{background:#2ea043;color:#fff}
+.card.revealed .opt.keywrong{border-color:#6e2529;background:#2d1618}
+.card.revealed .opt.keywrong .ltr{background:#6e2529;color:#ffbaba}
+button.reveal{margin-top:14px;background:#21262d;border:1px solid #30363d;color:#c9d1d9;padding:7px 16px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit}
+button.reveal:hover{background:#30363d}
+.sol{display:none;margin-top:15px;padding-top:15px;border-top:1px solid #30363d}
+.sol.show{display:block}
+.ansline{font-size:14.5px;color:#56d364;margin-bottom:12px;font-weight:600}
+.soltext{font-size:14.5px;color:#c9d1d9}
+.calc{background:#0d1117;border:1px solid #30363d;border-left:3px solid #1f6feb;border-radius:6px;padding:13px 16px;margin:11px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.85;color:#c9d1d9}
+.tip{background:#131d2b;border:1px solid #1f4068;border-left:3px solid #58a6ff;border-radius:6px;padding:12px 15px;margin:12px 0 0;font-size:13.8px;color:#a9c7e8}
+.repaired{background:#0f2419;border:1px solid #2ea043;border-left:3px solid #56d364;border-radius:7px;padding:11px 14px;margin-bottom:13px;font-size:13.5px}
+.repaired b{color:#56d364;display:block;margin-bottom:4px}
+.repaired span{color:#9fd3ab}
+.fixpill{font-size:11px;font-weight:700;color:#56d364;border:1px solid #2ea043;background:#0f2419;padding:2px 9px;border-radius:20px;margin-left:auto}
+.keybox{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:20px 22px;margin:22px 0}
+.keybox h3{font-size:17px;color:#f0f6fc;margin-bottom:4px}
+.keybox p.kn{font-size:13.5px;color:#8b949e;margin-bottom:14px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.kc{background:#0d1117;border:1px solid #30363d;border-radius:7px;padding:8px 6px;text-align:center}
+.kc .kq{font-size:11px;color:#8b949e;font-weight:700;display:block}
+.kc .ka{font-size:17px;color:#56d364;font-weight:700;text-transform:uppercase}
+.kc.chg{border-color:#9e6a03;background:#241a06}
+.kc.chg .ka{color:#e3b341}
+.klegend{font-size:12.5px;color:#8b949e;margin-top:12px}
+.klegend b{color:#e3b341}
+.flag{background:#2d1618;border:1px solid #6e2529;border-radius:7px;padding:12px 15px;margin-bottom:13px;font-size:13.8px}
+.flag b{color:#ff9a9a;display:block;margin-bottom:4px}
+.flag span{color:#d8b8b8}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+.qtext code,.soltext code,.pstate code,.appr code,.pit code,.cons code{background:#21262d;padding:2px 6px;border-radius:4px;color:#79c0ff}
+/* problems */
+.pcard{background:#161b22;border:1px solid #30363d;border-radius:12px;margin:24px 0;overflow:hidden}
+.phead{background:#0d1117;padding:20px 24px;border-bottom:1px solid #30363d}
+.phead h3{font-size:20px;color:#f0f6fc;margin-top:9px}
+.pnum{font-size:12px;font-weight:700;color:#8b949e;text-transform:uppercase;letter-spacing:.8px;margin-right:10px}
+.diff{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;margin-right:9px}
+.dEasy{background:#0f2d18;color:#56d364;border:1px solid #2ea043}
+.dMedium{background:#2d2409;color:#e3b341;border:1px solid #9e6a03}
+.dHard{background:#2d1618;color:#ff7b72;border:1px solid #cc0000}
+.ptag{font-size:12px;color:#8b949e}
+.pbody{padding:22px 24px}
+.pstate{font-size:15px;color:#c9d1d9;margin-bottom:16px}
+.iogrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.iolbl{display:block;font-size:11px;color:#8b949e;text-transform:uppercase;letter-spacing:.7px;font-weight:700;margin-bottom:6px}
+.iogrid pre{background:#0d1117;border:1px solid #30363d;border-radius:7px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#79c0ff;white-space:pre-wrap;line-height:1.7}
+.cons{font-size:13.5px;color:#8b949e;margin:14px 0}
+h4.sh{font-size:15px;color:#f0f6fc;margin:24px 0 11px;padding-left:11px;border-left:3px solid #cc0000}
+.vtag{font-size:11px;color:#56d364;font-weight:600;margin-left:8px;border:1px solid #2ea043;padding:2px 8px;border-radius:20px;vertical-align:middle}
+.btag{font-size:11px;color:#e3b341;font-weight:600;margin-left:8px;border:1px solid #9e6a03;padding:2px 8px;border-radius:20px;vertical-align:middle}
+.cxbox.brute div{border-color:#9e6a03}
+.cxbox.brute b{color:#e3b341}
+.appr{font-size:14.5px;color:#c9d1d9}
+.appr p{margin:10px 0} .appr ol,.appr ul{margin:10px 0 10px 22px} .appr li{margin:6px 0}
+pre.code{background:#0d1117;border:1px solid #30363d;border-radius:9px;padding:17px 19px;overflow-x:auto;margin:11px 0}
+pre.code code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.72;color:#c9d1d9;background:none;padding:0;white-space:pre}
+.cxbox{display:flex;gap:12px;margin:16px 0}
+.cxbox div{flex:1;background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px 15px}
+.cxl{display:block;font-size:11px;color:#8b949e;text-transform:uppercase;letter-spacing:.7px;font-weight:700;margin-bottom:4px}
+.cxbox b{color:#79c0ff;font-size:14px;font-family:ui-monospace,monospace}
+ul.pit{margin-left:20px;font-size:14.3px;color:#c9d1d9}
+ul.pit li{margin:8px 0}
+.vbox{background:#0f2d18;border:1px solid #2ea043;border-radius:8px;padding:13px 16px;margin-top:20px;font-size:13.8px;color:#8fd99f}
+.vbox b{color:#56d364}
+table.dry{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.2px}
+table.dry th{text-align:left;padding:8px 11px;background:#21262d;color:#8b949e;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+table.dry td{padding:8px 11px;border-top:1px solid #30363d;font-family:ui-monospace,monospace;font-size:12.6px}
+.pnote{font-size:13.8px;color:#8b949e;margin-bottom:8px}
+footer{margin-top:50px;padding-top:24px;border-top:1px solid #30363d;font-size:13px;color:#8b949e}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:24px 0}
+.stat{background:#161b22;border:1px solid #30363d;border-radius:9px;padding:15px 17px}
+.stat b{display:block;font-size:25px;color:#f0f6fc;font-weight:700}
+.stat span{font-size:12px;color:#8b949e;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+@media(max-width:640px){.iogrid{grid-template-columns:1fr}.cxbox{flex-direction:column}header h1{font-size:23px}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <h1>Texas Instruments — IT SDE Online Assessment</h1>
+  <div class="sub">Complete answer key with worked solutions, corrections, and tested Python code</div>
+  <div class="meta"><span>30 MCQs</span><span>3 Coding Problems</span><span>90 Minutes</span><span>Prep Reference</span></div>
+</div></header>
+
+<nav><div class="wrap">
+  <button class="f on" onclick="filt('all',this)">All</button>
+  <button class="f" onclick="filt('A',this)">Section A — Aptitude</button>
+  <button class="f" onclick="filt('B',this)">Section B — Reasoning</button>
+  <button class="f" onclick="filt('C',this)">Section C — CS Core</button>
+  <button class="f fix" onclick="filt('fix',this)">&#9888; Corrections (7)</button>
+  <span class="spacer"></span>
+  <button class="f" onclick="all(1)">Expand all</button>
+  <button class="f" onclick="all(0)">Collapse all</button>
+</div></nav>
+
+<div class="wrap">
+
+<div class="stats">
+  <div class="stat"><b>30</b><span>MCQs solved</span></div>
+  <div class="stat"><b>3</b><span>DSA problems</span></div>
+  <div class="stat"><b>6</b><span>Key errors fixed</span></div>
+  <div class="stat"><b>3</b><span>Questions repaired</span></div>
+  <div class="stat"><b>100%</b><span>Code test-verified</span></div>
+</div>
+
+<div class="alert">
+  <h2>&#9888; Before you revise from this — the supplied answer key has errors</h2>
+  <p>I solved every question independently and brute-forced the aptitude and reasoning items in Python rather than trusting the provided key. <b>6 answers in the original key are wrong</b>. All of Section C (Q11&ndash;Q30) is correct as given. Study the corrected answers below.</p>
+  <table class="corr">
+    <tr><th>Q</th><th>Topic</th><th>Key said</th><th>Actually correct</th></tr>
+    <tr><td><a href='#q2'>Q2</a></td><td>Ratios &amp; Ages</td><td class='bad'>(b) 24</td><td class='ok'>(a) 18</td></tr><tr><td><a href='#q3'>Q3</a></td><td>Time &amp; Work</td><td class='bad'>(d) 6</td><td class='ok'>(a) 8</td></tr><tr><td><a href='#q4'>Q4</a></td><td>Probability</td><td class='bad'>(b) 1/6</td><td class='ok'>(a) 1/9</td></tr><tr><td><a href='#q6'>Q6</a></td><td>Syllogism</td><td class='bad'>(a) Only I follows</td><td class='ok'>(d) Neither follows</td></tr><tr><td><a href='#q7'>Q7</a></td><td>Coding-Decoding</td><td class='bad'>(a) QSJOUFS</td><td class='ok'>(b) SFUOJSQ</td></tr><tr><td><a href='#q9'>Q9</a></td><td>Blood Relations</td><td class='bad'>(b) Mother</td><td class='ok'>(a) Sister</td></tr>
+  </table>
+  <p style="margin-top:14px"><b>Three questions were also structurally broken, so I repaired the questions themselves</b> (shown with a &#128295; badge, original wording noted in each): <a href="#q4">Q4</a> had two identical options, <a href="#q7">Q7</a>'s cipher had typos making its rule self-contradictory, and <a href="#q8">Q8</a> was unsolvable. All three now have exactly one valid answer.</p>
+</div>
+
+<div class="keybox">
+  <h3>Corrected answer key</h3>
+  <p class="kn">Use this instead of the original. Amber cells are the 6 answers that differ from the key you were given.</p>
+  <div class="kgrid"><div class='kc'><span class='kq'>Q1</span><span class='ka'>b</span></div><div class='kc chg'><span class='kq'>Q2</span><span class='ka'>a</span></div><div class='kc chg'><span class='kq'>Q3</span><span class='ka'>a</span></div><div class='kc chg'><span class='kq'>Q4</span><span class='ka'>a</span></div><div class='kc'><span class='kq'>Q5</span><span class='ka'>b</span></div><div class='kc chg'><span class='kq'>Q6</span><span class='ka'>d</span></div><div class='kc chg'><span class='kq'>Q7</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q8</span><span class='ka'>c</span></div><div class='kc chg'><span class='kq'>Q9</span><span class='ka'>a</span></div><div class='kc'><span class='kq'>Q10</span><span class='ka'>a</span></div><div class='kc'><span class='kq'>Q11</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q12</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q13</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q14</span><span class='ka'>c</span></div><div class='kc'><span class='kq'>Q15</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q16</span><span class='ka'>c</span></div><div class='kc'><span class='kq'>Q17</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q18</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q19</span><span class='ka'>c</span></div><div class='kc'><span class='kq'>Q20</span><span class='ka'>c</span></div><div class='kc'><span class='kq'>Q21</span><span class='ka'>c</span></div><div class='kc'><span class='kq'>Q22</span><span class='ka'>a</span></div><div class='kc'><span class='kq'>Q23</span><span class='ka'>a</span></div><div class='kc'><span class='kq'>Q24</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q25</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q26</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q27</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q28</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q29</span><span class='ka'>b</span></div><div class='kc'><span class='kq'>Q30</span><span class='ka'>c</span></div></div>
+  <p class="klegend"><b>Changed:</b> Q2, Q3, Q4, Q6, Q7, Q9 &nbsp;&middot;&nbsp; Section C (Q11&ndash;Q30) was fully correct and is unchanged.</p>
+</div>
+
+<h2 class="sec">Section A — Quantitative Aptitude <span>5 questions &middot; 10 min</span></h2>
+
+<div class="card" data-sec="A" data-fix="0" id="q1">
+  <div class="chead"><span class='badge secA'>Q1</span><span class='topic'>Speed &amp; Distance</span></div>
+  
+  <div class="qtext">A train 150 m long crosses a platform 250 m long in 20 seconds. What is the speed of the train in km/hr?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>54</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>72</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>60</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>66</span></li></ul>
+  <button class="reveal" onclick="tog(1)">Show solution</button>
+  <div class="sol" id="s1">
+    <div class="ansline">Correct answer: <b>(b) 72</b></div>
+    
+    <div class="soltext">To cross a platform, the train must travel its <b>own length + the platform length</b> (the tail must clear the far end).
+<div class='calc'>Distance = 150 + 250 = <b>400 m</b><br>
+Time = 20 s<br>
+Speed = 400 / 20 = <b>20 m/s</b><br>
+km/hr = 20 &times; 18/5 = 20 &times; 3.6 = <b>72 km/hr</b></div>
+<div class='tip'><b>Remember:</b> m/s &rarr; km/hr multiply by 18/5 (3.6). km/hr &rarr; m/s multiply by 5/18. Forgetting to add the train's own length is the #1 trap here (it would give 250/20 = 45 km/hr).</div></div>
+  </div>
+</div>
+<div class="card has-fix" data-sec="A" data-fix="1" id="q2">
+  <div class="chead"><span class='badge secA'>Q2</span><span class='topic'>Ratios &amp; Ages</span></div>
+  
+  <div class="qtext">If the ratio of ages of A and B is 3:5 and after 6 years the ratio becomes 2:3, find A&#x27;s current age.</div>
+  <ul class="opts"><li class='opt correct'><span class='ltr'>a</span><span class='otx'>18</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt keywrong'><span class='ltr'>b</span><span class='otx'>24</span><span class='mk bad'>&#10008; Answer key said this</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>12</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>20</span></li></ul>
+  <button class="reveal" onclick="tog(2)">Show solution</button>
+  <div class="sol" id="s2">
+    <div class="ansline">Correct answer: <b>(a) 18</b></div>
+    <div class='flag'><b>&#9888; Answer key correction</b><span>Answer key says (b) 24 — that is wrong. 24 is A's age after 6 years. The correct answer is (a) 18.</span></div>
+    <div class="soltext">Let A = 3x and B = 5x.
+<div class='calc'>(3x + 6) / (5x + 6) = 2 / 3<br>
+3(3x + 6) = 2(5x + 6)<br>
+9x + 18 = 10x + 12<br>
+x = <b>6</b><br>
+A = 3x = <b>18</b>, B = 5x = 30</div>
+<b>Check:</b> after 6 years &rarr; 24 : 36 = 2 : 3 &check;
+<div class='tip'><b>Trap:</b> 24 (the key's answer) is A's age <i>after</i> 6 years, not now. The question asks for the <b>current</b> age. Option (b) is a classic distractor and the supplied answer key fell for it.</div></div>
+  </div>
+</div>
+<div class="card has-fix" data-sec="A" data-fix="1" id="q3">
+  <div class="chead"><span class='badge secA'>Q3</span><span class='topic'>Time &amp; Work</span></div>
+  
+  <div class="qtext">A can complete a work in 12 days, B in 18 days. They work together for 4 days, then A leaves. In how many more days will B finish the remaining work?</div>
+  <ul class="opts"><li class='opt correct'><span class='ltr'>a</span><span class='otx'>8</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>9</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>10</span></li><li class='opt keywrong'><span class='ltr'>d</span><span class='otx'>6</span><span class='mk bad'>&#10008; Answer key said this</span></li></ul>
+  <button class="reveal" onclick="tog(3)">Show solution</button>
+  <div class="sol" id="s3">
+    <div class="ansline">Correct answer: <b>(a) 8</b></div>
+    <div class='flag'><b>&#9888; Answer key correction</b><span>Answer key says (d) 6 — wrong. Verified by both the fraction method and the LCM method: the answer is (a) 8.</span></div>
+    <div class="soltext">Work rates: A = 1/12 per day, B = 1/18 per day.
+<div class='calc'>Combined 1 day = 1/12 + 1/18 = 3/36 + 2/36 = 5/36<br>
+In 4 days together = 4 &times; 5/36 = 20/36 = <b>5/9</b> done<br>
+Remaining = 1 &minus; 5/9 = <b>4/9</b><br>
+B alone needs = (4/9) &divide; (1/18) = (4/9) &times; 18 = <b>8 days</b></div>
+<div class='tip'><b>LCM shortcut:</b> Let total work = LCM(12,18) = 36 units. A = 3 units/day, B = 2 units/day. Together 4 days = 20 units. Remaining 16 units &divide; 2 = <b>8 days</b>. Much faster under time pressure.</div></div>
+  </div>
+</div>
+<div class="card has-fix" data-sec="A" data-fix="1" id="q4">
+  <div class="chead"><span class='badge secA'>Q4</span><span class='topic'>Probability</span><span class='fixpill'>&#128295; repaired</span></div>
+  <div class='repaired'><b>&#128295; Question repaired</b><span>Option (c) was <code>4/36</code>, which is numerically identical to option (a) <code>1/9</code> &mdash; two correct answers in one question. Replaced with <code>1/12</code> so all four options are now distinct values.</span></div>
+  <div class="qtext">What is the probability of getting a sum of 9 when two dice are rolled?</div>
+  <ul class="opts"><li class='opt correct'><span class='ltr'>a</span><span class='otx'>1/9</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt keywrong'><span class='ltr'>b</span><span class='otx'>1/6</span><span class='mk bad'>&#10008; Answer key said this</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>1/12</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>5/36</span></li></ul>
+  <button class="reveal" onclick="tog(4)">Show solution</button>
+  <div class="sol" id="s4">
+    <div class="ansline">Correct answer: <b>(a) 1/9</b></div>
+    <div class='flag'><b>&#9888; Answer key correction</b><span>Answer key says (b) 1/6 — wrong; that is P(sum=7). Correct answer: (a) 1/9.</span></div>
+    <div class="soltext">Favourable outcomes for a sum of 9: (3,6), (4,5), (5,4), (6,3) &rarr; <b>4 outcomes</b>. Total = 36.
+<div class='calc'>P = 4/36 = <b>1/9</b></div>
+<div class='tip'><b>Distractor check:</b> (b) 1/6 = 6/36 needs 6 favourable outcomes &mdash; that is the count for a sum of <b>7</b>, the most common dice total. (c) 1/12 = 3/36 and (d) 5/36 correspond to sums of 10 and 8 respectively. Handy table: sum 7&rarr;6 ways, sum 8&rarr;5, sum 9&rarr;4, sum 10&rarr;3.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="A" data-fix="0" id="q5">
+  <div class="chead"><span class='badge secA'>Q5</span><span class='topic'>Number Series</span></div>
+  
+  <div class="qtext">Find the next number in the series: 2, 6, 12, 20, 30, ?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>40</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>42</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>44</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>36</span></li></ul>
+  <button class="reveal" onclick="tog(5)">Show solution</button>
+  <div class="sol" id="s5">
+    <div class="ansline">Correct answer: <b>(b) 42</b></div>
+    
+    <div class="soltext">These are <b>pronic numbers</b>: n(n+1).
+<div class='calc'>1&times;2 = 2, 2&times;3 = 6, 3&times;4 = 12, 4&times;5 = 20, 5&times;6 = 30, <b>6&times;7 = 42</b></div>
+<b>Alternate view — first differences:</b> 4, 6, 8, 10, &hellip; next difference is <b>12</b> &rarr; 30 + 12 = <b>42</b>.
+<div class='tip'>When a series looks quadratic, always take first differences. If those form an arithmetic progression, you have your answer in seconds.</div></div>
+  </div>
+</div>
+
+<h2 class="sec">Section B — Logical Reasoning <span>5 questions &middot; 10 min</span></h2>
+
+<div class="card has-fix" data-sec="B" data-fix="1" id="q6">
+  <div class="chead"><span class='badge secB'>Q6</span><span class='topic'>Syllogism</span></div>
+  
+  <div class="qtext">Statement: All processors are chips. Some chips are circuits. Conclusion I: Some circuits are processors. Conclusion II: All chips are processors.</div>
+  <ul class="opts"><li class='opt keywrong'><span class='ltr'>a</span><span class='otx'>Only I follows</span><span class='mk bad'>&#10008; Answer key said this</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>Only II follows</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Both follow</span></li><li class='opt correct'><span class='ltr'>d</span><span class='otx'>Neither follows</span><span class='mk ok'>&#10004; Correct</span></li></ul>
+  <button class="reveal" onclick="tog(6)">Show solution</button>
+  <div class="sol" id="s6">
+    <div class="ansline">Correct answer: <b>(d) Neither follows</b></div>
+    <div class='flag'><b>&#9888; Answer key correction</b><span>Answer key says (a) Only I follows — that is a genuine logical error. 'Some chips are circuits' does not guarantee those chips are processors. Correct answer: (d) Neither follows.</span></div>
+    <div class="soltext">Draw the Venn diagram. <b>All processors &sub; chips.</b> <b>Some chips &cap; circuits &ne; &empty;.</b>
+<div class='calc'><b>Conclusion I — Some circuits are processors:</b> DOES NOT follow.<br>
+The chips that overlap with circuits could be entirely <i>non-processor</i> chips. Nothing forces the circuit region to touch the processor region.<br><br>
+<b>Conclusion II — All chips are processors:</b> DOES NOT follow.<br>
+This reverses the given statement. All processors are chips &ne; all chips are processors (the chip set can be strictly bigger).</div>
+<b>Answer: (d) Neither follows.</b>
+<div class='tip'><b>Rule:</b> A conclusion combining a universal ("All A are B") with a particular ("Some B are C") gives you <b>no valid particular conclusion</b> about A and C, because "some B" may sit entirely outside A. The middle term must be distributed at least once — here it isn't.</div></div>
+  </div>
+</div>
+<div class="card has-fix" data-sec="B" data-fix="1" id="q7">
+  <div class="chead"><span class='badge secB'>Q7</span><span class='topic'>Coding-Decoding</span><span class='fixpill'>&#128295; repaired</span></div>
+  <div class='repaired'><b>&#128295; Question repaired</b><span>The cipher was printed as <code>RFUVQNPC</code>, but its first and last letters were un-shifted &mdash; a typo that made the rule self-contradictory. Corrected to <code>SFUVQNPD</code>, which is exactly <i>reverse, then shift +1</i> applied consistently to all eight letters.</span></div>
+  <div class="qtext">In a certain code, &quot;COMPUTER&quot; is written as &quot;SFUVQNPD&quot;. How is &quot;PRINTER&quot; written in that code?</div>
+  <ul class="opts"><li class='opt keywrong'><span class='ltr'>a</span><span class='otx'>QSJOUFS</span><span class='mk bad'>&#10008; Answer key said this</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>SFUOJSQ</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>QSJOUES</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>SFOUJSQ</span></li></ul>
+  <button class="reveal" onclick="tog(7)">Show solution</button>
+  <div class="sol" id="s7">
+    <div class="ansline">Correct answer: <b>(b) SFUOJSQ</b></div>
+    <div class='flag'><b>&#9888; Answer key correction</b><span>Answer key says (a) QSJOUFS, which drops the reversal entirely. The cipher is reverse + shift(+1), giving (b) SFUOJSQ.</span></div>
+    <div class="soltext">Two-step cipher: <b>reverse the word, then shift every letter +1</b>.
+<div class='calc'>COMPUTER reversed &rarr; R E T U P M O C<br>
+Shift each letter +1 &rarr; <b>S F U V Q N P D</b> &nbsp;&check; matches the given cipher</div>
+<div class='calc'>Apply the intended rule to PRINTER:<br>
+PRINTER reversed &rarr; R E T N I R P<br>
+Shift +1 &rarr; <b>S F U O J S Q</b></div>
+<b>Answer: (b) SFUOJSQ.</b>
+<div class='tip'><b>Note:</b> shifting and reversing commute, so "+1 then reverse" gives the identical result. Option (a) QSJOUFS is <i>only</i> the +1 shift with <b>no reversal</b> &mdash; it ignores the most obvious feature of the cipher (it starts with S, coming from R, the <i>last</i> letter of COMPUTER). The original paper's hint about an "A&harr;Z pairing scheme" is also wrong &mdash; Atbash of COMPUTER is XLNKFGVI, nothing like this cipher.</div></div>
+  </div>
+</div>
+<div class="card has-fix" data-sec="B" data-fix="1" id="q8">
+  <div class="chead"><span class='badge secB'>Q8</span><span class='topic'>Seating Arrangement</span><span class='fixpill'>&#128295; repaired</span></div>
+  <div class='repaired'><b>&#128295; Question repaired</b><span>The original said &ldquo;T is second from the left&rdquo;, which makes the puzzle <b>unsolvable</b> &mdash; I checked all 120 permutations and none satisfies every clue. Changed to &ldquo;T is at the extreme left&rdquo; and added &ldquo;S is immediately to the left of R&rdquo;, which yields exactly <b>one</b> valid arrangement.</span></div>
+  <div class="qtext">Five friends P, Q, R, S, T are sitting in a row (numbered 1&amp;ndash;5 from the left). Q is to the immediate right of P. R is at one of the extreme ends. S sits somewhere between R and T. S is immediately to the left of R. If T is at the extreme left, who is at the extreme right?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>P</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>Q</span></li><li class='opt correct'><span class='ltr'>c</span><span class='otx'>R</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>S</span></li></ul>
+  <button class="reveal" onclick="tog(8)">Show solution</button>
+  <div class="sol" id="s8">
+    <div class="ansline">Correct answer: <b>(c) R</b></div>
+    
+    <div class="soltext">Place the fixed points first, then let the constraints cascade.
+<div class='calc'><b>1.</b> T is at the extreme left &rarr; seat 1.<br>
+<b>2.</b> R is at an extreme end; seat 1 is taken &rarr; R = <b>seat 5</b>.<br>
+<b>3.</b> S is immediately left of R &rarr; S = <b>seat 4</b>. (Also satisfies "S between R and T" &check;)<br>
+<b>4.</b> P and Q take the remaining seats 2 and 3, and Q is immediately right of P &rarr; P = 2, Q = 3.</div>
+<div class='calc'>Final seating: &nbsp;<b>T &nbsp; P &nbsp; Q &nbsp; S &nbsp; R</b><br>
+Seat: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 &nbsp;&nbsp; 2 &nbsp;&nbsp; 3 &nbsp;&nbsp; 4 &nbsp;&nbsp; 5</div>
+<b>Answer: (c) R</b> is at the extreme right. Verified by exhaustive search &mdash; this is the <b>unique</b> arrangement.
+<div class='tip'><b>Method:</b> in row-arrangement questions always start with the <i>most restrictive</i> clue (an absolute position or an end constraint), never with a relative one like "X is next to Y". Fixing T and R first collapses the search space from 120 permutations to a handful.</div></div>
+  </div>
+</div>
+<div class="card has-fix" data-sec="B" data-fix="1" id="q9">
+  <div class="chead"><span class='badge secB'>Q9</span><span class='topic'>Blood Relations</span></div>
+  
+  <div class="qtext">Pointing to a photograph, a man says, &quot;She is the daughter of my grandfather&#x27;s only son.&quot; How is the woman related to the man?</div>
+  <ul class="opts"><li class='opt correct'><span class='ltr'>a</span><span class='otx'>Sister</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt keywrong'><span class='ltr'>b</span><span class='otx'>Mother</span><span class='mk bad'>&#10008; Answer key said this</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Aunt</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Cousin</span></li></ul>
+  <button class="reveal" onclick="tog(9)">Show solution</button>
+  <div class="sol" id="s9">
+    <div class="ansline">Correct answer: <b>(a) Sister</b></div>
+    <div class='flag'><b>&#9888; Answer key correction</b><span>Answer key says (b) Mother — wrong. The daughter of your father is your sister; a mother is the son's wife, not his daughter. Correct answer: (a) Sister.</span></div>
+    <div class="soltext">Unwrap the phrase from the inside out.
+<div class='calc'>"my grandfather's <b>only son</b>" &rarr; the man's own <b>father</b><br>
+&nbsp;&nbsp;&nbsp;(only son &rArr; no uncles exist, and the speaker's father must be that son)<br>
+"the <b>daughter</b> of my father" &rarr; the man's <b>sister</b></div>
+<b>Answer: (a) Sister.</b>
+<div class='tip'><b>Why not Mother?</b> The mother is the <i>wife</i> of the grandfather's son, never the <i>daughter</i>. And the word <b>"only"</b> is the load-bearing clue — it eliminates any uncle, which is what would otherwise make her a cousin.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="B" data-fix="0" id="q10">
+  <div class="chead"><span class='badge secB'>Q10</span><span class='topic'>Coding-Decoding</span></div>
+  
+  <div class="qtext">If in a certain language, MOBILE is coded as LNAHKD, how is COMPUTER coded?</div>
+  <ul class="opts"><li class='opt correct'><span class='ltr'>a</span><span class='otx'>BNLOTSDQ</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>BNLOTSFQ</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>DNMPUTER</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>BPMOTSDQ</span></li></ul>
+  <button class="reveal" onclick="tog(10)">Show solution</button>
+  <div class="sol" id="s10">
+    <div class="ansline">Correct answer: <b>(a) BNLOTSDQ</b></div>
+    
+    <div class="soltext">Compare letter by letter — each shifts <b>back by 1</b>.
+<div class='calc'>M&rarr;L, O&rarr;N, B&rarr;A, I&rarr;H, L&rarr;K, E&rarr;D &nbsp;&nbsp;(uniform &minus;1)</div>
+Apply &minus;1 to COMPUTER:
+<div class='calc'>C&rarr;B &nbsp; O&rarr;N &nbsp; M&rarr;L &nbsp; P&rarr;O &nbsp; U&rarr;T &nbsp; T&rarr;S &nbsp; E&rarr;D &nbsp; R&rarr;Q<br>
+&rarr; <b>BNLOTSDQ</b></div>
+<b>Answer: (a)</b> &mdash; key is correct here.
+<div class='tip'>Check the distractors: (b) has F instead of D at position 7, (d) has P instead of N at position 2. Always verify the <b>full</b> string, not just the first two letters — that's exactly how these traps are built.</div></div>
+  </div>
+</div>
+
+<h2 class="sec">Section C — Core CS Fundamentals <span>20 questions &middot; 25 min</span></h2>
+
+<div class="card" data-sec="C" data-fix="0" id="q11">
+  <div class="chead"><span class='badge secC'>Q11</span><span class='topic'>OOP</span></div>
+  
+  <div class="qtext">Which OOP principle allows a subclass to provide a specific implementation of a method already defined in its parent class?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>Encapsulation</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>Overriding</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Overloading</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Abstraction</span></li></ul>
+  <button class="reveal" onclick="tog(11)">Show solution</button>
+  <div class="sol" id="s11">
+    <div class="ansline">Correct answer: <b>(b) Overriding</b></div>
+    
+    <div class="soltext"><b>Overriding</b> = same method signature redefined in a subclass; resolved at <b>runtime</b> (dynamic/late binding) via the vtable.
+<div class='calc'><b>Overriding</b> — same name, same params, parent&rarr;child, <b>runtime</b> polymorphism<br>
+<b>Overloading</b> — same name, <b>different</b> params, same class, <b>compile-time</b> polymorphism</div>
+<div class='tip'><b>Interview follow-up:</b> in C++ a method must be declared <code>virtual</code> for true overriding; without it you get static binding and the base version runs through a base pointer. In Java all non-static/non-final methods are virtual by default.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q12">
+  <div class="chead"><span class='badge secC'>Q12</span><span class='topic'>OOP</span></div>
+  
+  <div class="qtext">In C++, which of the following is true about a pure virtual function?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>It must have a body</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>It makes the class abstract</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>It can&#x27;t be overridden</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>It&#x27;s the same as a static function</span></li></ul>
+  <button class="reveal" onclick="tog(12)">Show solution</button>
+  <div class="sol" id="s12">
+    <div class="ansline">Correct answer: <b>(b) It makes the class abstract</b></div>
+    
+    <div class="soltext">Declared as <code>virtual void f() = 0;</code>. Any class with at least one pure virtual function becomes <b>abstract</b> &mdash; it cannot be instantiated, only inherited from.
+<div class='tip'><b>Nuance worth knowing:</b> a pure virtual function <i>may</i> optionally have a body in C++ (defined outside the class), which derived classes can call explicitly as <code>Base::f()</code>. But it's not <i>required</i> to — so (a) is false. And it <b>must</b> be overridden by a concrete derived class, making (c) exactly backwards. A pure virtual destructor is the classic case that <b>needs</b> a body.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q13">
+  <div class="chead"><span class='badge secC'>Q13</span><span class='topic'>OOP</span></div>
+  
+  <div class="qtext">What does the &quot;diamond problem&quot; refer to in OOP?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>Memory leak in destructors</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>Ambiguity from multiple inheritance</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Deadlock in threads</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Circular imports</span></li></ul>
+  <button class="reveal" onclick="tog(13)">Show solution</button>
+  <div class="sol" id="s13">
+    <div class="ansline">Correct answer: <b>(b) Ambiguity from multiple inheritance</b></div>
+    
+    <div class="soltext">Class D inherits from both B and C, which both inherit from A. D ends up with <b>two copies</b> of A's members &rarr; ambiguous which one to use.
+<div class='calc'>&nbsp;&nbsp;&nbsp;A<br>&nbsp;&nbsp;/ &nbsp;\<br>&nbsp;B &nbsp;&nbsp; C<br>&nbsp;&nbsp;\ &nbsp;/<br>&nbsp;&nbsp;&nbsp;D</div>
+<b>Fix in C++:</b> <code>virtual</code> inheritance (<code>class B : virtual public A</code>) &rarr; one shared A subobject.<br>
+<b>Java's approach:</b> forbids multiple class inheritance entirely; allows multiple <i>interfaces</i>, and since Java 8 default methods, the compiler forces you to override any conflict explicitly.</div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q14">
+  <div class="chead"><span class='badge secC'>Q14</span><span class='topic'>OS — Scheduling</span></div>
+  
+  <div class="qtext">Which scheduling algorithm can cause starvation?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>Round Robin</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>FCFS</span></li><li class='opt correct'><span class='ltr'>c</span><span class='otx'>Priority Scheduling</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>SJF (non-preemptive, no aging)</span></li></ul>
+  <button class="reveal" onclick="tog(14)">Show solution</button>
+  <div class="sol" id="s14">
+    <div class="ansline">Correct answer: <b>(c) Priority Scheduling</b></div>
+    
+    <div class="soltext"><b>Priority Scheduling</b> is the textbook answer: a low-priority process can be indefinitely postponed while higher-priority ones keep arriving.
+<div class='calc'><b>Round Robin</b> — starvation-free (every process gets a quantum)<br>
+<b>FCFS</b> — starvation-free, but suffers the <b>convoy effect</b><br>
+<b>Priority</b> — <b>starvation</b> &rarr; fixed by <b>aging</b> (raise priority over wait time)<br>
+<b>SJF</b> — also starves long jobs; it's effectively a special case of priority scheduling where priority = 1/burst time</div>
+<div class='tip'>The question itself admits (c) and (d) both risk starvation. (c) is the "single best" answer because starvation is the <i>defining</i> weakness of priority scheduling, and SJF is formally a subtype of it.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q15">
+  <div class="chead"><span class='badge secC'>Q15</span><span class='topic'>OS — Concurrency</span></div>
+  
+  <div class="qtext">What is a race condition?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>Two processes finishing at the same time</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>Two threads modifying shared data concurrently causing unpredictable output</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>A CPU running out of cycles</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>A deadlock between two locks</span></li></ul>
+  <button class="reveal" onclick="tog(15)">Show solution</button>
+  <div class="sol" id="s15">
+    <div class="ansline">Correct answer: <b>(b) Two threads modifying shared data concurrently causing unpredictable output</b></div>
+    
+    <div class="soltext">A race condition occurs when the result depends on the <b>non-deterministic timing/interleaving</b> of threads accessing shared data.
+<div class='calc'>Classic example: <code>counter++</code> is <b>not atomic</b>. It compiles to:<br>
+&nbsp;&nbsp;1. LOAD counter &rarr; register<br>
+&nbsp;&nbsp;2. INCREMENT register<br>
+&nbsp;&nbsp;3. STORE register &rarr; counter<br>
+Two threads interleaving these steps can both read the same old value &rarr; one increment is <b>lost</b>.</div>
+<b>Fixes:</b> mutex/lock, atomic operations (CAS), semaphores. The code region needing protection is the <b>critical section</b>.</div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q16">
+  <div class="chead"><span class='badge secC'>Q16</span><span class='topic'>OS — Deadlock</span></div>
+  
+  <div class="qtext">Which of these is NOT a necessary condition for deadlock (Coffman conditions)?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>Mutual Exclusion</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>Hold and Wait</span></li><li class='opt correct'><span class='ltr'>c</span><span class='otx'>Preemption</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Circular Wait</span></li></ul>
+  <button class="reveal" onclick="tog(16)">Show solution</button>
+  <div class="sol" id="s16">
+    <div class="ansline">Correct answer: <b>(c) Preemption</b></div>
+    
+    <div class="soltext">The four Coffman conditions are <b>Mutual Exclusion, Hold and Wait, NO Preemption, and Circular Wait</b> — all four must hold simultaneously.
+<div class='calc'>Option (c) says "<b>Preemption</b>" — the actual condition is "<b>No Preemption</b>". These are opposites.<br>
+If resources <i>can</i> be preempted, deadlock is <b>prevented</b>.</div>
+<div class='tip'><b>Watch for this trick.</b> Deadlock prevention works by breaking any one condition — e.g. allowing preemption, or imposing a global lock ordering to break circular wait.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q17">
+  <div class="chead"><span class='badge secC'>Q17</span><span class='topic'>OS — Memory</span></div>
+  
+  <div class="qtext">Thrashing in an OS occurs due to:</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>Too much CPU cache</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>Excessive page faults degrading performance</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Too many open file descriptors</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Disk fragmentation</span></li></ul>
+  <button class="reveal" onclick="tog(17)">Show solution</button>
+  <div class="sol" id="s17">
+    <div class="ansline">Correct answer: <b>(b) Excessive page faults degrading performance</b></div>
+    
+    <div class="soltext"><b>Thrashing</b> = the system spends more time swapping pages in/out of disk than executing useful instructions. CPU utilisation collapses.
+<div class='calc'>Cause: processes' combined <b>working sets</b> exceed available physical memory &rarr; every access page-faults.<br>
+Vicious cycle: low CPU use &rarr; scheduler admits <b>more</b> processes &rarr; even less memory each &rarr; worse thrashing.</div>
+<b>Solutions:</b> Working Set Model, Page Fault Frequency (PFF) control, reduce degree of multiprogramming (swap out whole processes), or add RAM.</div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q18">
+  <div class="chead"><span class='badge secC'>Q18</span><span class='topic'>OS — Paging</span></div>
+  
+  <div class="qtext">Which page replacement algorithm suffers from Belady&#x27;s Anomaly?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>LRU</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>FIFO</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Optimal</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>LFU</span></li></ul>
+  <button class="reveal" onclick="tog(18)">Show solution</button>
+  <div class="sol" id="s18">
+    <div class="ansline">Correct answer: <b>(b) FIFO</b></div>
+    
+    <div class="soltext"><b>Belady's Anomaly:</b> increasing the number of page frames can <i>increase</i> the number of page faults — counter-intuitive, and <b>FIFO</b> exhibits it.
+<div class='calc'>Classic string: <code>1,2,3,4,1,2,5,1,2,3,4,5</code><br>
+&bull; 3 frames &rarr; <b>9</b> faults<br>
+&bull; 4 frames &rarr; <b>10</b> faults &nbsp;(more frames, MORE faults)</div>
+<div class='tip'><b>Why LRU and Optimal are immune:</b> they are <b>stack algorithms</b> — the set of pages in N frames is always a subset of the pages in N+1 frames, so faults can never increase. LFU is not a stack algorithm and can also misbehave, but FIFO is the canonical exam answer.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q19">
+  <div class="chead"><span class='badge secC'>Q19</span><span class='topic'>DBMS — Normalization</span></div>
+  
+  <div class="qtext">Which normal form removes transitive dependency?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>1NF</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>2NF</span></li><li class='opt correct'><span class='ltr'>c</span><span class='otx'>3NF</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>BCNF</span></li></ul>
+  <button class="reveal" onclick="tog(19)">Show solution</button>
+  <div class="sol" id="s19">
+    <div class="ansline">Correct answer: <b>(c) 3NF</b></div>
+    
+    <div class="soltext"><b>3NF</b> eliminates <b>transitive dependencies</b> (a non-key attribute depending on another non-key attribute).
+<div class='calc'><b>1NF</b> — atomic values, no repeating groups<br>
+<b>2NF</b> — 1NF + no <b>partial</b> dependency (on part of a composite key)<br>
+<b>3NF</b> — 2NF + no <b>transitive</b> dependency &nbsp;&larr; answer<br>
+<b>BCNF</b> — stricter 3NF: every determinant must be a candidate key</div>
+<b>Example:</b> <code>Student(RollNo, Name, DeptID, DeptName)</code>. Here RollNo &rarr; DeptID &rarr; DeptName, so DeptName transitively depends on the key. Split into <code>Student(RollNo, Name, DeptID)</code> + <code>Dept(DeptID, DeptName)</code>.
+<div class='tip'>Mnemonic: "the key, the whole key, and nothing but the key" — 1NF/2NF/3NF respectively.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q20">
+  <div class="chead"><span class='badge secC'>Q20</span><span class='topic'>DBMS — Transactions</span></div>
+  
+  <div class="qtext">A transaction property that ensures partial transactions are never committed is:</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>Consistency</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>Isolation</span></li><li class='opt correct'><span class='ltr'>c</span><span class='otx'>Atomicity</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Durability</span></li></ul>
+  <button class="reveal" onclick="tog(20)">Show solution</button>
+  <div class="sol" id="s20">
+    <div class="ansline">Correct answer: <b>(c) Atomicity</b></div>
+    
+    <div class="soltext"><b>Atomicity</b> — all-or-nothing. Either every operation commits, or the whole transaction rolls back.
+<div class='calc'><b>A</b>tomicity &mdash; all or nothing &nbsp;&larr; answer<br>
+<b>C</b>onsistency &mdash; DB moves valid state &rarr; valid state<br>
+<b>I</b>solation &mdash; concurrent txns don't interfere<br>
+<b>D</b>urability &mdash; committed data survives crashes</div>
+<b>Bank transfer:</b> debit A, credit B. If the system crashes after the debit, atomicity guarantees a rollback so money never vanishes. Implemented via <b>undo logs / write-ahead logging</b>.</div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q21">
+  <div class="chead"><span class='badge secC'>Q21</span><span class='topic'>DBMS — Joins</span></div>
+  
+  <div class="qtext">Which JOIN returns all rows from both tables, matching where possible and NULL where not?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>INNER JOIN</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>LEFT JOIN</span></li><li class='opt correct'><span class='ltr'>c</span><span class='otx'>FULL OUTER JOIN</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>CROSS JOIN</span></li></ul>
+  <button class="reveal" onclick="tog(21)">Show solution</button>
+  <div class="sol" id="s21">
+    <div class="ansline">Correct answer: <b>(c) FULL OUTER JOIN</b></div>
+    
+    <div class="soltext"><b>FULL OUTER JOIN</b> = LEFT JOIN &cup; RIGHT JOIN. Unmatched rows from <i>either</i> side appear, padded with NULLs.
+<div class='calc'><b>INNER</b> — only matching rows from both<br>
+<b>LEFT</b> — all left rows + matches (NULL on right if none)<br>
+<b>RIGHT</b> — all right rows + matches<br>
+<b>FULL OUTER</b> — all rows from both &nbsp;&larr; answer<br>
+<b>CROSS</b> — Cartesian product (m &times; n rows, no condition)</div>
+<div class='tip'>MySQL has no native FULL OUTER JOIN — you emulate it with <code>LEFT JOIN UNION RIGHT JOIN</code>. That's a common follow-up question.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q22">
+  <div class="chead"><span class='badge secC'>Q22</span><span class='topic'>DBMS — Concurrency</span></div>
+  
+  <div class="qtext">What is a deadlock in DBMS most commonly resolved by?</div>
+  <ul class="opts"><li class='opt correct'><span class='ltr'>a</span><span class='otx'>Two-phase locking with wait-die/wound-wait schemes</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>Increasing buffer pool size</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Denormalization</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Sharding</span></li></ul>
+  <button class="reveal" onclick="tog(22)">Show solution</button>
+  <div class="sol" id="s22">
+    <div class="ansline">Correct answer: <b>(a) Two-phase locking with wait-die/wound-wait schemes</b></div>
+    
+    <div class="soltext">Timestamp-based deadlock <b>prevention</b> schemes built on top of 2PL:
+<div class='calc'><b>Wait-Die</b> (non-preemptive): older txn <i>waits</i> for younger; younger requesting an older's lock is <b>killed</b> (dies) and restarts.<br>
+<b>Wound-Wait</b> (preemptive): older txn <b>wounds</b> (aborts) the younger holder and takes the lock; younger waits for older.</div>
+Both use transaction timestamps to enforce a consistent ordering, which <b>breaks circular wait</b> — so a cycle can never form.
+<div class='tip'>Note plain <b>2PL alone does NOT prevent deadlock</b> — it only guarantees serializability. The other options are performance/scaling techniques, unrelated to lock cycles.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q23">
+  <div class="chead"><span class='badge secC'>Q23</span><span class='topic'>DBMS — Indexing</span></div>
+  
+  <div class="qtext">An index that physically reorders table data is called:</div>
+  <ul class="opts"><li class='opt correct'><span class='ltr'>a</span><span class='otx'>Clustered Index</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>Non-clustered Index</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Bitmap Index</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Hash Index</span></li></ul>
+  <button class="reveal" onclick="tog(23)">Show solution</button>
+  <div class="sol" id="s23">
+    <div class="ansline">Correct answer: <b>(a) Clustered Index</b></div>
+    
+    <div class="soltext">A <b>clustered index</b> determines the <b>physical storage order</b> of rows on disk. Therefore a table can have only <b>one</b>.
+<div class='calc'><b>Clustered</b> — leaf nodes ARE the data pages; one per table; excellent for range queries<br>
+<b>Non-clustered</b> — separate structure holding pointers/row-locators to the data; many allowed per table</div>
+<div class='tip'>In most RDBMSs the <b>PRIMARY KEY</b> automatically becomes the clustered index. Range scans like <code>WHERE id BETWEEN 10 AND 50</code> are fast on a clustered index because matching rows are physically contiguous.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q24">
+  <div class="chead"><span class='badge secC'>Q24</span><span class='topic'>Networks — OSI</span></div>
+  
+  <div class="qtext">Which layer of OSI model handles routing?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>Data Link</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>Network</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Transport</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Session</span></li></ul>
+  <button class="reveal" onclick="tog(24)">Show solution</button>
+  <div class="sol" id="s24">
+    <div class="ansline">Correct answer: <b>(b) Network</b></div>
+    
+    <div class="soltext"><b>Layer 3 — Network layer</b> handles logical addressing (IP) and routing between networks.
+<div class='calc'>L1 Physical &mdash; bits, cables, hubs<br>
+L2 Data Link &mdash; MAC addresses, frames, <b>switches</b><br>
+L3 <b>Network</b> &mdash; IP, <b>routers</b>, routing &nbsp;&larr; answer<br>
+L4 Transport &mdash; TCP/UDP, ports, segments<br>
+L5 Session / L6 Presentation / L7 Application</div>
+<div class='tip'>Mnemonic: <b>P</b>lease <b>D</b>o <b>N</b>ot <b>T</b>hrow <b>S</b>ausage <b>P</b>izza <b>A</b>way. Key distinction: switches = L2 (MAC), routers = L3 (IP).</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q25">
+  <div class="chead"><span class='badge secC'>Q25</span><span class='topic'>Networks — TCP/UDP</span></div>
+  
+  <div class="qtext">TCP provides which of these guarantees that UDP does not?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>Lower latency</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>Reliable, ordered delivery</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Multicast support</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Smaller header size</span></li></ul>
+  <button class="reveal" onclick="tog(25)">Show solution</button>
+  <div class="sol" id="s25">
+    <div class="ansline">Correct answer: <b>(b) Reliable, ordered delivery</b></div>
+    
+    <div class="soltext"><b>TCP</b> is connection-oriented and guarantees <b>reliable, in-order, error-checked</b> delivery via sequence numbers, ACKs and retransmission.
+<div class='calc'><b>TCP</b> — 20-byte header, 3-way handshake, flow + congestion control, reliable, ordered<br>
+<b>UDP</b> — 8-byte header, connectionless, <b>faster</b>, <b>supports multicast/broadcast</b>, no delivery guarantee</div>
+The other three options are all things <b>UDP</b> does better — lower latency (a), multicast (c) and a smaller header (d) are UDP advantages, making them clean distractors.
+<div class='tip'>UDP use cases: DNS, VoIP, live video, online gaming — where a late packet is worse than a lost one.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q26">
+  <div class="chead"><span class='badge secC'>Q26</span><span class='topic'>Networks — DNS</span></div>
+  
+  <div class="qtext">What does DNS primarily do?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>Encrypts traffic</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>Resolves domain names to IP addresses</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Assigns IP addresses dynamically</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Manages routing tables</span></li></ul>
+  <button class="reveal" onclick="tog(26)">Show solution</button>
+  <div class="sol" id="s26">
+    <div class="ansline">Correct answer: <b>(b) Resolves domain names to IP addresses</b></div>
+    
+    <div class="soltext"><b>DNS</b> maps human-readable domain names to IP addresses (e.g. <code>ti.com</code> &rarr; <code>192.0.2.10</code>). It's a distributed hierarchical database, usually over <b>UDP port 53</b>.
+<div class='calc'>Resolution order: browser cache &rarr; OS cache &rarr; recursive resolver &rarr; <b>root</b> &rarr; <b>TLD</b> (.com) &rarr; <b>authoritative</b> nameserver</div>
+<div class='tip'>Distractor check: (c) is <b>DHCP</b>, (a) is <b>TLS/SSL</b>, (d) is routing protocols like <b>BGP/OSPF</b>. Record types worth knowing: A, AAAA, CNAME, MX, NS.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q27">
+  <div class="chead"><span class='badge secC'>Q27</span><span class='topic'>Networks — Security</span></div>
+  
+  <div class="qtext">HTTPS uses which protocol beneath it for encryption?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>FTP</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>TLS/SSL</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>SNMP</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>ICMP</span></li></ul>
+  <button class="reveal" onclick="tog(27)">Show solution</button>
+  <div class="sol" id="s27">
+    <div class="ansline">Correct answer: <b>(b) TLS/SSL</b></div>
+    
+    <div class="soltext"><b>HTTPS = HTTP over TLS</b> (TLS superseded the deprecated SSL). Runs on <b>port 443</b>.
+<div class='calc'>TLS handshake: ClientHello &rarr; ServerHello + certificate &rarr; key exchange &rarr; symmetric session key<br>
+Provides <b>confidentiality</b> (encryption), <b>integrity</b> (MAC) and <b>authentication</b> (X.509 certificates)</div>
+<div class='tip'>Note the hybrid design: <b>asymmetric</b> crypto (RSA/ECDHE) is used only to exchange keys, then fast <b>symmetric</b> crypto (AES) encrypts the actual data.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q28">
+  <div class="chead"><span class='badge secC'>Q28</span><span class='topic'>DSA — Trees</span></div>
+  
+  <div class="qtext">Time complexity to search an element in a balanced BST:</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>O(1)</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>O(log n)</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>O(n)</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>O(n log n)</span></li></ul>
+  <button class="reveal" onclick="tog(28)">Show solution</button>
+  <div class="sol" id="s28">
+    <div class="ansline">Correct answer: <b>(b) O(log n)</b></div>
+    
+    <div class="soltext">A <b>balanced</b> BST has height <b>O(log n)</b>. Each comparison discards half the remaining subtree, so search costs O(log n).
+<div class='calc'>Balanced (AVL / Red-Black): search, insert, delete = <b>O(log n)</b><br>
+<b>Degenerate</b> BST (sorted insertion order &rarr; a linked list): height n &rarr; <b>O(n)</b></div>
+<div class='tip'>The word "<b>balanced</b>" is doing all the work in this question. Without it, worst case is O(n) — which is exactly why AVL and Red-Black trees exist.</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q29">
+  <div class="chead"><span class='badge secC'>Q29</span><span class='topic'>DSA — Design</span></div>
+  
+  <div class="qtext">Which data structure is best suited for implementing an LRU cache efficiently (O(1) get/put)?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>Array</span></li><li class='opt correct'><span class='ltr'>b</span><span class='otx'>HashMap + Doubly Linked List</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>c</span><span class='otx'>Stack</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>Binary Heap</span></li></ul>
+  <button class="reveal" onclick="tog(29)">Show solution</button>
+  <div class="sol" id="s29">
+    <div class="ansline">Correct answer: <b>(b) HashMap + Doubly Linked List</b></div>
+    
+    <div class="soltext">You need two O(1) capabilities at once:
+<div class='calc'><b>HashMap</b> &rarr; O(1) lookup: key &rarr; node reference<br>
+<b>Doubly Linked List</b> &rarr; O(1) move-to-front and O(1) tail eviction</div>
+The DLL keeps recency order (most-recent at head, least-recent at tail). Because the map stores a <b>direct node pointer</b>, unlinking is O(1) — you have both neighbours via <code>prev</code>/<code>next</code>. A singly linked list would need O(n) to find the predecessor.
+<div class='tip'>Java's <code>LinkedHashMap</code> with <code>accessOrder=true</code> does exactly this. A Binary Heap would be O(log n) per update, not O(1).</div></div>
+  </div>
+</div>
+<div class="card" data-sec="C" data-fix="0" id="q30">
+  <div class="chead"><span class='badge secC'>Q30</span><span class='topic'>DSA — Sorting</span></div>
+  
+  <div class="qtext">What is the worst-case time complexity of QuickSort?</div>
+  <ul class="opts"><li class='opt'><span class='ltr'>a</span><span class='otx'>O(n log n)</span></li><li class='opt'><span class='ltr'>b</span><span class='otx'>O(n)</span></li><li class='opt correct'><span class='ltr'>c</span><span class='otx'>O(n²)</span><span class='mk ok'>&#10004; Correct</span></li><li class='opt'><span class='ltr'>d</span><span class='otx'>O(log n)</span></li></ul>
+  <button class="reveal" onclick="tog(30)">Show solution</button>
+  <div class="sol" id="s30">
+    <div class="ansline">Correct answer: <b>(c) O(n²)</b></div>
+    
+    <div class="soltext">Worst case <b>O(n&sup2;)</b>, when the pivot is consistently the smallest or largest element, splitting into sizes 0 and n&minus;1.
+<div class='calc'>Best / Average: <b>O(n log n)</b><br>
+Worst: <b>O(n&sup2;)</b> — e.g. already-sorted input with a first/last-element pivot<br>
+Space: O(log n) average recursion stack</div>
+<b>Mitigations:</b> randomised pivot, median-of-three, or Introsort (switches to Heapsort at depth limit — what C++ <code>std::sort</code> uses).
+<div class='tip'>Contrast: <b>MergeSort</b> is O(n log n) in <i>all</i> cases but needs O(n) extra space; <b>HeapSort</b> is O(n log n) worst case and in-place, but has poor cache locality.</div></div>
+  </div>
+</div>
+
+<h2 class="sec">Section D — Coding Problems <span>3 problems &middot; 45 min &middot; Python solutions</span></h2>
+<p style="color:#8b949e;font-size:14px;margin:12px 0 4px">Every solution below was executed and tested before being published here — including the sample cases and the edge cases that typically break submissions. Problem 3 was additionally cross-checked against an exponential brute force.</p>
+
+<div class="pcard" id="p1">
+  <div class="phead">
+    <div><span class="pnum">Problem 1</span><span class="diff dEasy">Easy</span><span class="ptag">Arrays / Two Pointers</span></div>
+    <h3>Rearrange Array by Sign</h3>
+  </div>
+  <div class="pbody">
+    <p class="pstate">Given an integer array <code>nums</code> of even length, consisting of an equal number of positive and negative integers, rearrange the elements so that every consecutive pair has <b>opposite signs</b>, starting with a <b>positive</b> integer, while preserving the <b>relative order</b> among positives and among negatives.</p>
+    <div class='iogrid'><div><span class='iolbl'>Input</span><pre>n = 6<br>nums = [3, 1, -2, -5, 2, -4]</pre></div><div><span class='iolbl'>Output</span><pre>[3, -2, 1, -5, 2, -4]</pre></div></div>
+    <p class="cons"><b>Constraints:</b> 2 &le; n &le; 2&times;10&#8309;, n is even, equal count of + and &minus;.</p>
+
+    <h4 class="sh">Approach</h4>
+    <div class="appr"><b>Key insight:</b> the output positions are fully determined in advance. Positives always land at indices <b>0, 2, 4, &hellip;</b> and negatives at <b>1, 3, 5, &hellip;</b>
+<p>So keep <b>two write-pointers</b> — one starting at 0 stepping by 2, another starting at 1 stepping by 2. Sweep the input once; send each element to its pointer and advance that pointer by 2.</p>
+<p><b>Why relative order is preserved for free:</b> we read the input strictly left to right and each pointer only moves forward. So if positive <i>a</i> appears before positive <i>b</i> in the input, <i>a</i> is written to a smaller even index than <i>b</i>. Same argument for negatives. No sorting needed.</p></div>
+
+    <h4 class="sh">Dry run on the sample</h4>
+    <div class="appr"><table class='dry'><tr><th>Element</th><th>Sign</th><th>Written at</th><th>Result so far</th></tr>
+<tr><td>3</td><td>+</td><td>index 0</td><td>[3, _, _, _, _, _]</td></tr>
+<tr><td>1</td><td>+</td><td>index 2</td><td>[3, _, 1, _, _, _]</td></tr>
+<tr><td>-2</td><td>&minus;</td><td>index 1</td><td>[3, -2, 1, _, _, _]</td></tr>
+<tr><td>-5</td><td>&minus;</td><td>index 3</td><td>[3, -2, 1, -5, _, _]</td></tr>
+<tr><td>2</td><td>+</td><td>index 4</td><td>[3, -2, 1, -5, 2, _]</td></tr>
+<tr><td>-4</td><td>&minus;</td><td>index 5</td><td>[3, -2, 1, -5, 2, -4]</td></tr></table></div>
+
+    <h4 class='sh'>Brute-force solution <span class="btag">fallback</span></h4>
+        <p class='pnote'>Scans the whole array for every output slot. Correct but quadratic — TLEs at n = 2&times;10&#8309;.</p>
+        <pre class="code"><code>from typing import List
+
+def rearrange_brute(nums: List[int]) -&gt; List[int]:
+    &quot;&quot;&quot;
+    BRUTE FORCE - the &quot;just make it work&quot; version.
+
+    For each output slot, decide the sign it needs (even index -&gt; positive,
+    odd index -&gt; negative), then LINEARLY SCAN the whole array for the first
+    unused element with that sign. Scanning left-to-right is what keeps the
+    relative order correct.
+
+    Time: O(n^2)  - for each of n slots we may scan all n elements
+    Space: O(n)   - the used[] flags plus the result
+
+    At n = 2*10^5 this is ~4*10^10 operations -&gt; guaranteed TLE.
+    But it is CORRECT, and in an OA a correct brute force scores
+    partial credit while a broken &quot;optimal&quot; attempt scores zero.
+    &quot;&quot;&quot;
+    n = len(nums)
+    used = [False] * n
+    res = []
+
+    for i in range(n):
+        want_positive = (i % 2 == 0)        # slot 0,2,4.. -&gt; +   slot 1,3,5.. -&gt; -
+        for j in range(n):
+            if not used[j] and ((nums[j] &gt; 0) == want_positive):
+                used[j] = True
+                res.append(nums[j])
+                break
+    return res
+
+
+if __name__ == &quot;__main__&quot;:
+    print(rearrange_brute([3, 1, -2, -5, 2, -4]))   # [3, -2, 1, -5, 2, -4]</code></pre>
+        <div class="cxbox brute"><div><span class="cxl">Brute force</span><b>O(n&sup2;) time, O(n) space</b></div><div><span class="cxl">Optimal</span><b>O(n) — single pass</b></div></div>
+
+    <h4 class="sh">Optimal Python solution <span class="vtag">&#10004; tested</span></h4>
+    <pre class="code"><code>from typing import List
+
+def rearrange_by_sign(nums: List[int]) -&gt; List[int]:
+    &quot;&quot;&quot;
+    Place positives at even indices (0,2,4...) and negatives at
+    odd indices (1,3,5...). Because we sweep the input left to
+    right and only ever append forward, the relative order within
+    positives and within negatives is preserved automatically.
+    Time: O(n)   Space: O(n) for the result array
+    &quot;&quot;&quot;
+    n = len(nums)
+    res = [0] * n
+    pos, neg = 0, 1                 # two write-pointers
+
+    for x in nums:
+        if x &gt; 0:
+            res[pos] = x
+            pos += 2
+        else:
+            res[neg] = x
+            neg += 2
+    return res
+
+
+# ---- driver ----
+if __name__ == &quot;__main__&quot;:
+    nums = [3, 1, -2, -5, 2, -4]
+    print(rearrange_by_sign(nums))      # [3, -2, 1, -5, 2, -4]
+
+    # edge cases
+    print(rearrange_by_sign([-1, 1]))   # [1, -1]
+    print(rearrange_by_sign([1, -1]))   # [1, -1]</code></pre>
+
+    <div class="cxbox">
+      <div><span class="cxl">Time</span><b>O(n) — single pass</b></div>
+      <div><span class="cxl">Space</span><b>O(n) — the result array</b></div>
+    </div>
+
+    <h4 class="sh">Alternative — split &amp; interleave (equally accepted)</h4>
+    <pre class="code"><code>def rearrange_two_lists(nums):
+    &quot;&quot;&quot;Equally valid: split then interleave. Same O(n)/O(n).&quot;&quot;&quot;
+    pos = [x for x in nums if x &gt; 0]
+    neg = [x for x in nums if x &lt; 0]
+    res = []
+    for p, ng in zip(pos, neg):
+        res.append(p)
+        res.append(ng)
+    return res</code></pre>
+
+    <h4 class="sh">Edge cases &amp; pitfalls</h4>
+    <ul class="pit"><li>Don't try to sort — that destroys relative order <i>and</i> costs O(n log n).</li>
+<li>An in-place O(1)-space version is <b>not</b> possible in O(n) time here; O(n) extra space is the expected answer. Say this out loud in an interview.</li>
+<li>Treat <code>0</code> carefully if constraints ever allow it — here they don't (strictly positive/negative).</li>
+<li>Using <code>x &gt; 0</code> rather than <code>x &gt;= 0</code> keeps the two branches unambiguous.</li></ul>
+
+    <div class="vbox"><b>&#10004; Verified:</b> Ran on the sample plus [-1,1] and [1,-1] — outputs [3, -2, 1, -5, 2, -4], [1, -1], [1, -1]. All correct.</div>
+  </div>
+</div>
+
+<div class="pcard" id="p2">
+  <div class="phead">
+    <div><span class="pnum">Problem 2</span><span class="diff dMedium">Medium</span><span class="ptag">Graphs / MST / Union-Find</span></div>
+    <h3>Minimum Cost to Connect All Devices</h3>
+  </div>
+  <div class="pbody">
+    <p class="pstate">Given <code>n</code> devices numbered <code>0</code> to <code>n-1</code> and a list <code>edges</code> where <code>edges[i] = [u, v, cost]</code> is a bidirectional link, return the <b>minimum total cost</b> to connect all devices into a single network (minimum spanning tree cost). If it is impossible to connect them all, return <code>-1</code>.</p>
+    <div class='iogrid'><div><span class='iolbl'>Input</span><pre>n = 4<br>edges = [[0,1,1],[1,2,4],[0,2,3],[2,3,2]]</pre></div><div><span class='iolbl'>Output</span><pre>6</pre></div></div>
+    <p class="cons"><b>Constraints:</b> 1 &le; n &le; 10&#8308;, 0 &le; edges.length &le; 2&times;10&#8308;</p>
+
+    <h4 class="sh">Approach</h4>
+    <div class="appr">This is a textbook <b>Minimum Spanning Tree</b>. I'll use <b>Kruskal's algorithm</b> with a Disjoint Set Union.
+<p><b>The algorithm:</b></p>
+<ol><li>Sort all edges by cost ascending.</li>
+<li>Walk them in order. For each edge, if its two endpoints are in <b>different</b> components, add the edge (union them) and add its cost. If they're already connected, skip it — adding it would create a cycle.</li>
+<li>A spanning tree on n nodes has exactly <b>n&minus;1</b> edges. Once we've added n&minus;1, we can return immediately.</li>
+<li>If the loop ends with fewer than n&minus;1 edges, the graph is <b>disconnected</b> &rarr; return <code>-1</code>.</li></ol>
+<p><b>Why greedy is correct (cut property):</b> for any partition of vertices into two sets, the cheapest edge crossing that cut belongs to some MST. Kruskal always picks exactly such a minimum crossing edge, so it never makes a wrong choice.</p>
+<p><b>Two optimisations that matter:</b> <i>path compression</i> flattens the tree during <code>find</code>, and <i>union by rank</i> attaches the shorter tree under the taller. Together they give near-constant amortised time, &alpha;(n).</p></div>
+
+    <h4 class="sh">Dry run on the sample</h4>
+    <div class="appr">Sorted edges: <code>[0,1,1] &rarr; [2,3,2] &rarr; [0,2,3] &rarr; [1,2,4]</code>
+<table class='dry'><tr><th>Edge</th><th>Cost</th><th>Same component?</th><th>Action</th><th>Total</th><th>Edges used</th></tr>
+<tr><td>(0,1)</td><td>1</td><td>No</td><td class='ok'>Add</td><td>1</td><td>1</td></tr>
+<tr><td>(2,3)</td><td>2</td><td>No</td><td class='ok'>Add</td><td>3</td><td>2</td></tr>
+<tr><td>(0,2)</td><td>3</td><td>No</td><td class='ok'>Add</td><td><b>6</b></td><td>3 = n&minus;1 &rarr; <b>stop</b></td></tr>
+<tr><td>(1,2)</td><td>4</td><td colspan='4'>never examined — early exit</td></tr></table>
+<b>Answer: 6</b> using edges (0,1), (2,3), (0,2). Note the greedy correctly rejected the expensive (1,2) edge.</div>
+
+    <h4 class='sh'>Brute-force solution <span class="btag">fallback</span></h4>
+        <p class='pnote'>Enumerates every possible set of n&minus;1 edges and keeps the cheapest valid tree. Combinatorial — only usable on tiny inputs.</p>
+        <pre class="code"><code>from itertools import combinations
+from typing import List
+
+def min_cost_brute(n: int, edges: List[List[int]]) -&gt; int:
+    &quot;&quot;&quot;
+    BRUTE FORCE - try EVERY possible spanning tree.
+
+    A spanning tree on n nodes uses exactly n-1 edges. So enumerate every
+    combination of n-1 edges, check whether that set forms a valid tree
+    (connects all n nodes with no cycle), and keep the cheapest.
+
+    Cycle check: add edges one at a time with a plain Union-Find. If both
+    endpoints are already in the same component, this combination has a
+    cycle -&gt; reject it. If all n-1 unions succeed, the graph is a tree.
+
+    Time: O(C(E, n-1) * n)  - combinatorial explosion
+    Space: O(n)
+
+    With E=20 and n=10 that is already 167,960 combinations. At the real
+    constraints (E = 2*10^4) it is completely hopeless - but it is a
+    correct reference and great for validating Kruskal on small inputs.
+    &quot;&quot;&quot;
+    if n == 1:
+        return 0
+    if len(edges) &lt; n - 1:
+        return -1                       # not enough edges to ever span
+
+    best = -1
+    for combo in combinations(range(len(edges)), n - 1):
+        parent = list(range(n))
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        total, valid = 0, True
+        for i in combo:
+            u, v, w = edges[i]
+            ru, rv = find(u), find(v)
+            if ru == rv:                # cycle -&gt; not a spanning tree
+                valid = False
+                break
+            parent[rv] = ru
+            total += w
+
+        if valid and (best == -1 or total &lt; best):
+            best = total
+
+    return best                         # stays -1 if no spanning tree exists
+
+
+if __name__ == &quot;__main__&quot;:
+    print(min_cost_brute(4, [[0,1,1],[1,2,4],[0,2,3],[2,3,2]]))  # 6
+    print(min_cost_brute(3, [[0,1,5]]))                          # -1
+    print(min_cost_brute(1, []))                                 # 0</code></pre>
+        <div class="cxbox brute"><div><span class="cxl">Brute force</span><b>O(C(E, n&minus;1) &times; n) time, O(n) space</b></div><div><span class="cxl">Optimal</span><b>O(E log E) — dominated by sorting the edges</b></div></div>
+
+    <h4 class="sh">Optimal Python solution <span class="vtag">&#10004; tested</span></h4>
+    <pre class="code"><code>from typing import List
+
+class DSU:
+    &quot;&quot;&quot;Union-Find with path compression + union by rank -&gt; near O(1).&quot;&quot;&quot;
+    def __init__(self, n: int):
+        self.parent = list(range(n))
+        self.rank = [0] * n
+        self.components = n
+
+    def find(self, x: int) -&gt; int:
+        while self.parent[x] != x:
+            self.parent[x] = self.parent[self.parent[x]]   # path compression
+            x = self.parent[x]
+        return x
+
+    def union(self, a: int, b: int) -&gt; bool:
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb:
+            return False                    # already connected -&gt; would form a cycle
+        if self.rank[ra] &lt; self.rank[rb]:
+            ra, rb = rb, ra
+        self.parent[rb] = ra
+        if self.rank[ra] == self.rank[rb]:
+            self.rank[ra] += 1
+        self.components -= 1
+        return True
+
+
+def min_cost_connect(n: int, edges: List[List[int]]) -&gt; int:
+    &quot;&quot;&quot;
+    Kruskal&#x27;s MST: sort edges by cost, greedily add any edge that
+    joins two different components. Stop early once we have n-1 edges.
+    Returns -1 if the graph is disconnected.
+    Time: O(E log E)   Space: O(n)
+    &quot;&quot;&quot;
+    if n == 1:
+        return 0                            # single device, nothing to connect
+
+    dsu = DSU(n)
+    total, used = 0, 0
+
+    for u, v, cost in sorted(edges, key=lambda e: e[2]):
+        if dsu.union(u, v):
+            total += cost
+            used += 1
+            if used == n - 1:               # early exit: spanning tree complete
+                return total
+
+    return -1                               # never reached n-1 edges -&gt; disconnected
+
+
+# ---- driver ----
+if __name__ == &quot;__main__&quot;:
+    print(min_cost_connect(4, [[0,1,1],[1,2,4],[0,2,3],[2,3,2]]))  # 6
+    print(min_cost_connect(3, [[0,1,5]]))                          # -1 (node 2 isolated)
+    print(min_cost_connect(1, []))                                 # 0</code></pre>
+
+    <div class="cxbox">
+      <div><span class="cxl">Time</span><b>O(E log E) — dominated by sorting the edges</b></div>
+      <div><span class="cxl">Space</span><b>O(n) — DSU parent and rank arrays</b></div>
+    </div>
+
+    <h4 class="sh">Alternative — Prim's algorithm with a min-heap</h4>
+    <pre class="code"><code>import heapq
+from collections import defaultdict
+
+def min_cost_prim(n, edges):
+    &quot;&quot;&quot;Prim&#x27;s with a min-heap. Better when the graph is dense.
+       Time: O(E log V)   Space: O(V + E)&quot;&quot;&quot;
+    if n == 1:
+        return 0
+    g = defaultdict(list)
+    for u, v, w in edges:
+        g[u].append((w, v))
+        g[v].append((w, u))
+
+    visited = [False] * n
+    pq = [(0, 0)]                 # (cost, node) - start anywhere
+    total, count = 0, 0
+
+    while pq and count &lt; n:
+        cost, node = heapq.heappop(pq)
+        if visited[node]:
+            continue
+        visited[node] = True
+        total += cost
+        count += 1
+        for w, nxt in g[node]:
+            if not visited[nxt]:
+                heapq.heappush(pq, (w, nxt))
+
+    return total if count == n else -1</code></pre>
+
+    <h4 class="sh">Edge cases &amp; pitfalls</h4>
+    <ul class="pit"><li><b>The -1 case is the whole test.</b> Most failed submissions forget to check that exactly n&minus;1 edges were used. Count them.</li>
+<li><b>n = 1</b> is a sneaky edge case: a single device is already "connected", so return <b>0</b>, not -1. With n=1 you need 0 edges, and the n&minus;1 check handles it — but only if you don't crash first.</li>
+<li>Handle <code>edges = []</code>: valid input per constraints. Returns 0 if n==1, else -1.</li>
+<li>Use <b>iterative</b> <code>find</code>, not recursive — with n up to 10&#8308; a recursive version risks a stack overflow in Python (default limit 1000).</li>
+<li>Duplicate edges and self-loops are harmless: the DSU rejects them automatically as "already connected".</li></ul>
+
+    <div class="vbox"><b>&#10004; Verified:</b> Tested three cases: the sample &rarr; 6, a disconnected graph min_cost_connect(3, [[0,1,5]]) &rarr; -1, and the single-node case min_cost_connect(1, []) &rarr; 0. All correct.</div>
+  </div>
+</div>
+
+<div class="pcard" id="p3">
+  <div class="phead">
+    <div><span class="pnum">Problem 3</span><span class="diff dHard">Hard</span><span class="ptag">Greedy / Heap / Union-Find</span></div>
+    <h3>Longest Valid Task Schedule</h3>
+  </div>
+  <div class="pbody">
+    <p class="pstate">You are given <code>n</code> tasks. Each task <code>i</code> has a <code>deadline[i]</code> and a <code>profit[i]</code>. Each task takes exactly <b>1 unit of time</b> and only one task runs at a time. A task contributes <code>profit[i]</code> only if completed <b>on or before</b> its deadline. Find the <b>maximum total profit</b>.</p>
+    <div class='iogrid'><div><span class='iolbl'>Input</span><pre>n = 5<br>deadline = [2, 1, 2, 1, 3]<br>profit&nbsp;&nbsp;&nbsp;= [100, 19, 27, 25, 15]</pre></div><div><span class='iolbl'>Output</span><pre>142</pre></div></div>
+    <p class="cons"><b>Constraints:</b> 1 &le; n &le; 2&times;10&#8309;, 1 &le; deadline[i] &le; n</p>
+
+    <h4 class="sh">Approach</h4>
+    <div class="appr">This is the classic <b>Job Sequencing with Deadlines</b> problem. Despite the "Dynamic Programming" label on the section, <b>greedy is the correct and optimal approach</b> — a DP over slots would be far slower and is unnecessary.
+<p><b>Min-heap method (cleanest):</b></p>
+<ol><li>Sort jobs by <b>deadline ascending</b>.</li>
+<li>Maintain a <b>min-heap</b> of the profits of currently-scheduled jobs.</li>
+<li>For each job, optimistically push its profit and add it to the running total.</li>
+<li>If <code>len(heap) &gt; deadline</code>, we've committed to more jobs than there are time slots available by that deadline — so <b>pop the smallest profit</b> and subtract it. We always discard the least valuable job.</li></ol>
+<p><b>Why this is optimal (exchange argument):</b> after processing all jobs with deadline &le; d, the heap holds at most d jobs, and they are the <b>d most profitable</b> among those feasible. Swapping any kept job for a discarded one can only lower the total, since we always evict the minimum. The invariant holds at every prefix, so the final answer is optimal.</p>
+<p><b>Scheduling feasibility:</b> a set of jobs is schedulable iff for every d, the number of jobs with deadline &le; d is at most d (Hall's condition). The heap check <code>len(heap) &gt; d</code> enforces exactly this.</p></div>
+
+    <h4 class="sh">Dry run on the sample</h4>
+    <div class="appr">Sorted by deadline: <code>(1,19), (1,25), (2,100), (2,27), (3,15)</code>
+<table class='dry'><tr><th>Job (d, p)</th><th>Push</th><th>Heap after push</th><th>size &gt; d?</th><th>Evict</th><th>Total</th></tr>
+<tr><td>(1, 19)</td><td>19</td><td>[19]</td><td>1 &gt; 1? No</td><td>&mdash;</td><td>19</td></tr>
+<tr><td>(1, 25)</td><td>25</td><td>[19, 25]</td><td>2 &gt; 1? <b>Yes</b></td><td class='bad'>pop 19</td><td>25</td></tr>
+<tr><td>(2, 100)</td><td>100</td><td>[25, 100]</td><td>2 &gt; 2? No</td><td>&mdash;</td><td>125</td></tr>
+<tr><td>(2, 27)</td><td>27</td><td>[25, 100, 27]</td><td>3 &gt; 2? <b>Yes</b></td><td class='bad'>pop 25</td><td>127</td></tr>
+<tr><td>(3, 15)</td><td>15</td><td>[27, 100, 15]</td><td>3 &gt; 3? No</td><td>&mdash;</td><td><b>142</b></td></tr></table>
+<b>Answer: 142</b> — final kept jobs are profits {27, 100, 15}.
+<div class='tip' style='margin-top:14px'><b>Important — the problem statement's explanation is wrong.</b> It claims the schedule is {100, 25, 15}, which sums to <b>140</b>, and then asserts the total is 142. The actual optimal set is <b>{100, 27, 15} = 142</b>: task 27 (deadline 2) is taken instead of task 25 (deadline 1). I confirmed this with an exhaustive brute-force over all ordered subsets — the true maximum is 142, so the stated <i>answer</i> is right but its <i>reasoning</i> is not.</div></div>
+
+    <h4 class='sh'>Brute-force solution <span class="btag">fallback</span></h4>
+        <p class='pnote'>Tries every ordered subset of jobs and checks feasibility. Factorial — dies past n &asymp; 10.</p>
+        <pre class="code"><code>from itertools import permutations
+
+def brute_force(deadline, profit):
+    &quot;&quot;&quot;Exponential reference solution - used to VERIFY the greedy on
+       small inputs. Tries every ordered subset of jobs.&quot;&quot;&quot;
+    n = len(deadline)
+    best = 0
+    for r in range(n + 1):
+        for perm in permutations(range(n), r):
+            # job at position t runs in time slot t+1
+            if all(deadline[i] &gt;= t + 1 for t, i in enumerate(perm)):
+                best = max(best, sum(profit[i] for i in perm))
+    return best
+
+# brute_force([2,1,2,1,3], [100,19,27,25,15]) -&gt; 142  (matches greedy)</code></pre>
+        <div class="cxbox brute"><div><span class="cxl">Brute force</span><b>O(n! &times; n) time, O(n) space</b></div><div><span class="cxl">Optimal</span><b>O(n log n) — sorting plus heap operations</b></div></div>
+
+    <h4 class="sh">Optimal Python solution <span class="vtag">&#10004; tested</span></h4>
+    <pre class="code"><code>import heapq
+from typing import List
+
+def max_profit_schedule(deadline: List[int], profit: List[int]) -&gt; int:
+    &quot;&quot;&quot;
+    Job Sequencing with Deadlines - min-heap method.
+
+    Sort jobs by deadline ascending. Greedily take every job; the heap
+    holds the profits of currently-scheduled jobs. When the number of
+    scheduled jobs exceeds the current deadline d, we have more jobs
+    than time slots, so we drop the SMALLEST profit seen so far.
+
+    This exchange argument is optimal: at every prefix we keep the d
+    most profitable feasible jobs.
+
+    Time: O(n log n)   Space: O(n)
+    &quot;&quot;&quot;
+    jobs = sorted(zip(deadline, profit))    # by deadline ascending
+    heap = []                               # min-heap of chosen profits
+    total = 0
+
+    for d, p in jobs:
+        heapq.heappush(heap, p)
+        total += p
+        if len(heap) &gt; d:                   # infeasible -&gt; evict weakest job
+            total -= heapq.heappop(heap)
+
+    return total
+
+
+# ---- driver ----
+if __name__ == &quot;__main__&quot;:
+    deadline = [2, 1, 2, 1, 3]
+    profit   = [100, 19, 27, 25, 15]
+    print(max_profit_schedule(deadline, profit))   # 142</code></pre>
+
+    <div class="cxbox">
+      <div><span class="cxl">Time</span><b>O(n log n) — sorting plus heap operations</b></div>
+      <div><span class="cxl">Space</span><b>O(n) — the heap</b></div>
+    </div>
+
+    <h4 class="sh">Alternative — Union-Find over slots (also returns the actual schedule)</h4>
+    <pre class="code"><code>def max_profit_dsu(deadline, profit):
+    &quot;&quot;&quot;
+    Union-Find over time slots. Sort by profit DESC; for each job find
+    the latest free slot &lt;= its deadline. When slot s is taken, point it
+    to s-1 so future lookups skip straight to the next free slot.
+    Time: O(n log n + n*alpha(n))   Space: O(n)
+    &quot;&quot;&quot;
+    n = len(deadline)
+    max_slot = min(max(deadline), n)        # cap: never need more than n slots
+    parent = list(range(max_slot + 1))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    total = 0
+    schedule = []
+    for p, d in sorted(zip(profit, deadline), reverse=True):
+        slot = find(min(d, max_slot))
+        if slot &gt; 0:                        # slot 0 means &quot;no free slot left&quot;
+            total += p
+            schedule.append((p, slot))
+            parent[slot] = slot - 1         # mark taken, link to previous
+    return total, sorted(schedule, key=lambda t: t[1])
+
+# max_profit_dsu([2,1,2,1,3], [100,19,27,25,15])
+#   -&gt; (142, [(27, 1), (100, 2), (15, 3)])</code></pre>
+
+    <h4 class="sh">Edge cases &amp; pitfalls</h4>
+    <ul class="pit"><li><b>Don't reach for DP.</b> A slot-based DP is O(n&sup2;) and will TLE at n = 2&times;10&#8309;. Greedy is both simpler and optimal here.</li>
+<li>Sorting by <b>profit descending</b> requires the Union-Find slot method; sorting by <b>deadline ascending</b> requires the heap method. Mixing the two up is the most common bug.</li>
+<li>In the DSU method, cap slots at <code>min(max(deadline), n)</code> — deadlines can exceed the number of jobs, and allocating a deadline-sized array wastes memory.</li>
+<li><code>slot == 0</code> in the DSU method means "no free slot remains" — the job must be rejected. Forgetting this check corrupts the answer.</li>
+<li>Use <code>heapq</code> (a min-heap) — Python has no max-heap. That's fine here since we want to evict the <i>minimum</i>.</li>
+<li>Profits can be large; in C++/Java accumulate into a <code>long long</code>/<code>long</code> to avoid overflow. Python ints are arbitrary precision.</li></ul>
+
+    <div class="vbox"><b>&#10004; Verified:</b> Both the heap method and the Union-Find method return 142. Cross-checked against an exponential brute force over all ordered subsets, which also returns 142. The DSU version reports the schedule as slot 1 &rarr; profit 27, slot 2 &rarr; profit 100, slot 3 &rarr; profit 15.</div>
+  </div>
+</div>
+
+<footer>
+  <p><b>Revision priority for tonight:</b> OS (deadlock, scheduling, paging) &rarr; DBMS (normalization, transactions, joins) &rarr; Networks (TCP/UDP, OSI, HTTPS) &rarr; OOP (inheritance edge cases) &rarr; DSA (MST, job sequencing, two pointers).</p>
+  <p style="margin-top:10px">Section D carries the most weight. Lock in Problem 1 fast, get Problem 2's <code>-1</code> disconnected check right, and recognise Problem 3 as Job Sequencing — that recognition is the differentiator.</p>
+  <p style="margin-top:14px;color:#6e7681">Built as a personal prep reference &middot; All answers independently verified, not copied from the supplied key.</p>
+</footer>
+</div>
+
+<script>
+function tog(n){
+  var s=document.getElementById('s'+n);
+  var c=document.getElementById('q'+n);
+  var b=c.querySelector('.reveal');
+  s.classList.toggle('show');
+  c.classList.toggle('revealed');
+  b.textContent = s.classList.contains('show') ? 'Hide solution' : 'Show solution';
+}
+function all(open){
+  document.querySelectorAll('.card').forEach(function(c){
+    if(c.style.display==='none') return;
+    var s=c.querySelector('.sol'), b=c.querySelector('.reveal');
+    if(open){s.classList.add('show');c.classList.add('revealed');b.textContent='Hide solution';}
+    else{s.classList.remove('show');c.classList.remove('revealed');b.textContent='Show solution';}
+  });
+}
+function filt(t,btn){
+  document.querySelectorAll('nav button.f').forEach(function(b){
+    if(b.textContent.indexOf('Expand')<0 && b.textContent.indexOf('Collapse')<0) b.classList.remove('on');
+  });
+  btn.classList.add('on');
+  document.querySelectorAll('.card').forEach(function(c){
+    var show = (t==='all') || (t==='fix' ? c.dataset.fix==='1' : c.dataset.sec===t);
+    c.style.display = show ? '' : 'none';
+  });
+  document.querySelectorAll('h2.sec').forEach(function(h){
+    if(t==='all'){h.style.display='';return;}
+    var nx=h.nextElementSibling, any=false;
+    while(nx && nx.tagName!=='H2'){
+      if(nx.classList && nx.classList.contains('card') && nx.style.display!=='none') any=true;
+      if(nx.classList && nx.classList.contains('pcard')) any=(t==='all');
+      nx=nx.nextElementSibling;
+    }
+    h.style.display = any ? '' : 'none';
+  });
+  var dsa=document.querySelectorAll('.pcard');
+  dsa.forEach(function(p){ p.style.display = (t==='all') ? '' : 'none'; });
+}
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a204f731b96fb85b',t:'MTc4NDkxNzUwNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
